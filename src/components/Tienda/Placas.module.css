@@ -1,0 +1,118 @@
+/*
+ Placas de la tienda. Siguen la "placa de datos" del sistema visual (igual que TarjetaEquipo):
+ lámina gris con remaches por fuera y un marco blanco con borde marino de 2 px por dentro.
+ Sin amarillo: en "Etiqueta y placa" el amarillo es solo para folios y la acción principal.
+ Los anchos deben coincidir con ANCHO_MARCA y ANCHO_EQUIPO de Placas.jsx.
+*/
+
+.placa {
+  position: relative;
+  display: flex;
+  padding: 10px;
+  background: var(--placa);
+  border: 1px solid var(--remache);
+  border-radius: var(--radio-tarjeta);
+  color: var(--gris-oscuro);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(7, 27, 52, 0.35); /* la placa está atornillada sobre la pared */
+  transition: transform 0.18s ease;
+}
+.placa:hover { transform: scale(1.03); }
+.placa:focus-visible { outline: 4px solid var(--amarillo); outline-offset: 6px; }
+
+.remache {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--remache);
+}
+.arribaIzq { left: 3px; top: 3px; }
+.arribaDer { right: 3px; top: 3px; }
+.abajoIzq { left: 3px; bottom: 3px; }
+.abajoDer { right: 3px; bottom: 3px; }
+
+.marco {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--blanco);
+  border: 2px solid var(--azul-marino);
+}
+
+/* ---------- Marca ---------- */
+.placaMarca { width: 400px; }
+.logo {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  padding: 18px 24px;
+}
+.marcaLogo {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.marcaNombre {
+  font: 900 3.2rem/1 var(--fuente-titulos);
+  font-stretch: var(--ancho-titulos);
+  color: var(--azul-marino);
+}
+/* Franja de dato, como la rejilla de la placa de datos */
+.franja {
+  padding: 10px 16px;
+  background: var(--gris-claro);
+  border-top: 2px solid var(--azul-marino);
+  font-size: 0.875rem; /* dato: 14 / 600 */
+  font-weight: 600;
+  color: var(--azul-marino);
+  text-align: center;
+}
+
+/* ---------- Equipo ---------- */
+.placaEquipo { width: 280px; }
+.imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 124px;
+  border-bottom: 2px solid var(--azul-marino);
+}
+.nombre {
+  padding: 12px 14px 10px;
+  font: 800 1.1875rem/1.2 var(--fuente-titulos);
+  font-stretch: var(--ancho-titulos);
+  color: var(--azul-marino);
+}
+.datos {
+  display: block;
+  padding: 8px 14px;
+  background: var(--gris-claro);
+  border-top: 2px solid var(--azul-marino);
+  border-bottom: 2px solid var(--azul-marino);
+}
+.datos > span { display: flex; flex-direction: column; }
+.dato { font-size: 0.8125rem; color: var(--texto-secundario); }
+.valor { font-size: 0.9375rem; font-weight: 700; }
+.precio {
+  padding: 10px 14px 12px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--azul-marino);
+}
+
+@media (max-width: 640px) {
+  .placaMarca { width: 300px; }
+  .logo { height: 116px; }
+  .marcaNombre { font-size: 2.5rem; }
+  .placaEquipo { width: 250px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placa { transition: none; }
+}

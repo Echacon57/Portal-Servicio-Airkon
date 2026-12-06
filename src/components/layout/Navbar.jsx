@@ -11,6 +11,7 @@ export const enlacesMenu = [
   { ruta: "/catalogo", texto: "Catálogo" },
   { ruta: "/mis-solicitudes", texto: "Mis solicitudes" },
   { ruta: "/contacto", texto: "Contacto" },
+  { ruta: "/tienda", texto: "Tienda" },
 ];
 
 
@@ -18,6 +19,7 @@ function varianteAccion(ruta, verificado) {
   if (ruta.startsWith("/solicitar")) return "actual";
   if (ruta.startsWith("/solicitud-enviada")) return "oculto";
   if (ruta === "/mis-solicitudes" && verificado) return "solido";
+  if (ruta.startsWith("/tienda")) return "solido"; // la tienda no tiene acción amarilla propia
   return "contorno";
 }
 

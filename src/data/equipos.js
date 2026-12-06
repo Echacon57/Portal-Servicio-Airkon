@@ -6,7 +6,10 @@
  * `precio` y `precioInstalacion` están en pesos mexicanos, IVA no incluido
  * `precioInstalacion: null` = requiere cotización.
  */
-export const equipos = [
+
+import { equiposDemo, MOSTRAR_DEMO } from "./equiposDemo";
+
+const equiposReales = [
   {
     id: "minisplit-inverter-1tr",
     tipoEquipo: "minisplit",
@@ -15,7 +18,7 @@ export const equipos = [
     nombre: "Minisplit Inverter 1 TR",
     categoria: "Minisplit",
     marca: "LG",
-    toneladas: 1,
+    toneladas: 1, 
     btu: "12,000 BTU/h",
     voltaje: "115 V, 1 fase, 60 Hz",
     refrigerante: "R-410A",
@@ -212,6 +215,8 @@ export const equipos = [
       "Hasta cuatro evaporadoras de distintas capacidades en una sola condensadora inverter.",
   },
 ];
+
+export const equipos = MOSTRAR_DEMO ? [...equiposReales, ...equiposDemo] : equiposReales;
 
 export const categorias = ["Minisplit", "Multisplit", "Paquete", "Chiller"];
 export const marcas = ["Carrier", "LG", "Mirage", "Trane"];

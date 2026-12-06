@@ -70,7 +70,7 @@ export default function Footer({ completo = false }) {
               </div>
             </div>
             <p className={styles.legal}>
-              © {anio} Airkon Proyectos y Servicios HVAC. Proyecto académico de Programación Web, FCFM UANL.
+              © {anio} Airkon Proyectos y Servicios HVAC. Prototipo, sitio web sin funcionalidades y solo visual.
             </p>
           </>
         ) : (
@@ -80,7 +80,7 @@ export default function Footer({ completo = false }) {
             <p>
               Monterrey, Nuevo León. <a href="tel:+528100000000">(81) 0000 0000</a>
             </p>
-            <p className={styles.legalCompacto}>© {anio} Airkon. Proyecto académico, FCFM UANL.</p>
+            <p className={styles.legalCompacto}>© {anio} Airkon. Prototipo, sitio web sin funcionalidades y solo visual.</p>
           </div>
         )}
       </div>

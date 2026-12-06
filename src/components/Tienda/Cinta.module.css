@@ -1,0 +1,103 @@
+/*
+ FONDO PLANO: pared (azul marino) y piso (azul noche) con un corte limpio. Cuando tengas imagen,
+ sustituye este background por url(...) center / cover.
+*/
+.escena {
+  position: relative;
+  flex: 1 1 auto; /* ocupa todo el alto disponible de su contenedor */
+  min-height: 520px;
+  overflow: hidden;
+  perspective: 1400px; /* solo importa si usas RADIO_CURVA en Cinta.jsx */
+  background: linear-gradient(
+  var(--azul-marino) 0%,
+  var(--azul-medio) 25%,
+  var(--azul-medio) 70%,
+  var(--azul-marino) 100%
+  );
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+.escena:active { cursor: grabbing; }
+.escena[data-girar="no"],
+.escena[data-girar="no"]:active { cursor: default; }
+.escena:focus-visible { outline: 4px solid var(--amarillo); outline-offset: -4px; }
+
+.pista {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-origin: 50% 46%;
+  transform-style: preserve-3d;
+}
+.pista > li { list-style: none; }
+.slot {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+}
+/* Opciones que caben en pantalla: quietas y centradas */
+.fija {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px; /* el valor real se pasa desde Cinta.jsx (prop hueco) */
+  padding-bottom: 8%;
+}
+
+.flecha {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radio-boton);
+  border: 2px solid var(--texto-claro);
+  background: var(--azul-marino);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+.flecha:hover { background: var(--azul-medio); }
+.flecha:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.izq { left: 14px; }
+.der { right: 14px; }
+
+.puntos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 108px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+  pointer-events: none;
+}
+.punto { width: 10px; height: 10px; border-radius: 50%; background: var(--linea-oscura); border: 1px solid var(--texto-claro); }
+/* La posición actual va en escarcha: el amarillo es solo para folios y la acción principal */
+.activo { background: var(--escarcha); border-color: var(--escarcha); }
+
+.vacio {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--texto-claro);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .escena { min-height: 380px; } /* en celular la barra y el pie quedan fuera de la escena */
+  .puntos { bottom: 14px; } /* en celular el pie ya no flota sobre la escena */
+  .flecha { width: 44px; height: 44px; }
+  .izq { left: 6px; }
+  .der { right: 6px; }
+}

@@ -1,0 +1,233 @@
+/*
+ Sala de exhibición en U invertida.
+ Las medidas (ancho, alto, profundidad) las calcula Sala.jsx; aquí solo van los materiales:
+   paredes  = lámina azul con juntas de panel y zoclo gris remache (marca la U)
+   piso     = loseta con juntas que se pierden en la perspectiva
+   techo    = franjas de luz que corren hacia el fondo
+ Para usar fotos o texturas, cambia el background de .fondo, .lateral, .piso o .techo.
+*/
+
+.escena {
+  position: relative;
+  flex: 1 1 auto; /* ocupa todo el alto disponible de la página */
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--azul-noche);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.escena:active { cursor: grabbing; }
+.escena:focus-visible { outline: 4px solid var(--amarillo); outline-offset: -4px; }
+
+/* La "lente": escena de tamaño fijo en unidades de mundo, escalada al ancho del contenedor */
+.lente {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  perspective-origin: 50% 50%;
+}
+.mundo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.cara {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0; /* Sala.jsx centra cada cara con translate(-50%, -50%) antes de girarla */
+  backface-visibility: hidden;
+}
+
+/* ---------- Paredes ---------- */
+.pared {
+  /* juntas de panel cada 240 px + zoclo de lámina (sin amarillo: está reservado para acciones) */
+  background:
+    linear-gradient(to top, var(--remache) 0 14px, #0a2a50 14px 22px, transparent 22px),
+    linear-gradient(to bottom, rgba(7, 27, 52, 0.55) 0, transparent 22%, transparent 70%, rgba(7, 27, 52, 0.45) 100%),
+    repeating-linear-gradient(90deg, transparent 0 238px, rgba(7, 27, 52, 0.35) 238px 240px),
+    var(--color-pared);
+}
+.fondo {
+  --color-pared: #1a4a82; /* la pared del fondo es la más iluminada */
+  box-shadow: inset 6px 0 0 rgba(7, 27, 52, 0.5), inset -6px 0 0 rgba(7, 27, 52, 0.5); /* esquinas */
+}
+.lateral { --color-pared: #133d6e; }
+/* Las laterales se oscurecen hacia la cámara: la luz está al fondo de la sala */
+.izquierda::after,
+.derecha::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.izquierda::after { background: linear-gradient(to right, rgba(7, 27, 52, 0.85) 0%, rgba(7, 27, 52, 0.15) 55%, transparent 80%); }
+.derecha::after { background: linear-gradient(to left, rgba(7, 27, 52, 0.85) 0%, rgba(7, 27, 52, 0.15) 55%, transparent 80%); }
+
+/* ---------- Piso y techo ---------- */
+.piso {
+  background:
+    linear-gradient(to bottom, rgba(26, 74, 130, 0.55), transparent 35%), /* reflejo de la pared del fondo */
+    repeating-linear-gradient(90deg, rgba(214, 226, 242, 0.1) 0 2px, transparent 2px 200px),
+    repeating-linear-gradient(0deg, rgba(214, 226, 242, 0.1) 0 2px, transparent 2px 200px),
+    #0b2340;
+}
+.techo {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 170px, rgba(214, 226, 242, 0.5) 170px 196px, transparent 196px 366px),
+    #061629;
+}
+
+/* ---------- Letrero de la sala ---------- */
+.letrero {
+  position: absolute;
+  white-space: nowrap;
+}
+.letreroTexto {
+  display: block;
+  font: 900 96px/1 var(--fuente-titulos);
+  font-stretch: var(--ancho-titulos);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(214, 226, 242, 0.22);
+}
+/* Dentro de una marca: caja de luz blanca con el logo, como el anuncio de una tienda */
+.cajaLuz {
+  display: grid;
+  place-items: center;
+  height: 130px;
+  min-width: 360px;
+  padding: 18px 40px;
+  background: var(--blanco);
+  border: 6px solid var(--placa);
+  border-bottom: 10px solid var(--azul-marino);
+  border-radius: 6px;
+  box-shadow: 0 0 26px 2px rgba(214, 226, 242, 0.3); /* resplandor de la caja de luz (corto: no debe tocar el techo) */
+}
+.cajaLuz img {
+  display: block;
+  height: 88px;
+  max-width: 460px;
+  object-fit: contain;
+}
+
+/* ---------- Sala curva ---------- */
+.panel {
+  --color-pared: #1a4a82;
+  box-shadow: inset 2px 0 0 rgba(7, 27, 52, 0.35); /* junta entre paneles */
+}
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(7, 27, 52, var(--sombra, 0));
+}
+/* Piso redondo: anillos y juntas radiales que salen del centro */
+.pisoCurvo {
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(26, 74, 130, 0.5), transparent 70%),
+    repeating-conic-gradient(from 0deg, rgba(214, 226, 242, 0.12) 0 0.4deg, transparent 0.4deg 15deg),
+    repeating-radial-gradient(circle, transparent 0 196px, rgba(214, 226, 242, 0.12) 196px 200px),
+    #0b2340;
+}
+/* Techo redondo: anillos de luz */
+.techoCurvo {
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, transparent 0 230px, rgba(214, 226, 242, 0.45) 230px 252px, transparent 252px 300px),
+    #061629;
+}
+.placasCurvas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Posición en el recorrido (celular) ---------- */
+.puntos {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 112px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.punto { width: 10px; height: 10px; border-radius: 50%; background: var(--linea-oscura); border: 1px solid var(--texto-claro); }
+.activo { background: var(--escarcha); border-color: var(--escarcha); }
+
+/* ---------- Placas en la pared ---------- */
+.placas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lugar {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+/* Luz de reflector sobre cada placa */
+.lugar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 560px;
+  height: 560px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(214, 226, 242, 0.22), rgba(214, 226, 242, 0.08) 55%, transparent);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Oscurece un poco las orillas de la pantalla, como al mirar dentro de un cuarto */
+.vineta {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(7, 27, 52, 0.55) 100%);
+}
+
+/* ---------- Flechas ---------- */
+.flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radio-boton);
+  border: 2px solid var(--texto-claro);
+  background: var(--azul-marino);
+  color: var(--blanco);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.flecha:hover:not(:disabled) { background: var(--azul-medio); }
+.flecha:disabled { opacity: 0.35; cursor: default; }
+.flecha:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.izq { left: 14px; }
+.der { right: 14px; }
+
+@media (max-width: 640px) {
+  .escena { min-height: 380px; } /* en celular la barra y el pie quedan fuera de la escena */
+  .puntos { bottom: 14px; }
+  .flecha { width: 44px; height: 44px; }
+  .izq { left: 6px; }
+  .der { right: 6px; }
+}
