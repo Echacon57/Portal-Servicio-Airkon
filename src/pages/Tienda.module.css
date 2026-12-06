@@ -188,6 +188,12 @@
 .selectorVista select:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
 
 @media (max-width: 640px) {
+  /* La tienda ocupa toda la pantalla debajo del navbar; el pie de página queda
+     después, al hacer scroll (sigue ahí, solo no le roba espacio a la sala). */
+  .pagina {
+    min-height: calc(100vh - var(--alto-header));
+    min-height: calc(100svh - var(--alto-header));
+  }
   .barra,
   .pie {
     position: static;

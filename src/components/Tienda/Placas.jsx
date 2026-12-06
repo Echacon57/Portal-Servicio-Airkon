@@ -12,7 +12,7 @@ import styles from "./Placas.module.css";
  ANCHO_* debe coincidir con los anchos de Placas.module.css (la Cinta los necesita
  para calcular posiciones; la Sala no).
 */
-export const ANCHO_MARCA = { normal: 400, chico: 300 };
+export const ANCHO_MARCA = { normal: 400, chico: 260 }; // en celular más angosta: así la marca vecina se asoma en la orilla
 export const ANCHO_EQUIPO = { normal: 280, chico: 250 };
 export const PANTALLA_CHICA = "(max-width: 640px)";
 

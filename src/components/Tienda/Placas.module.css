@@ -107,8 +107,8 @@
 }
 
 @media (max-width: 640px) {
-  .placaMarca { width: 300px; }
-  .logo { height: 116px; }
+  .placaMarca { width: 260px; }
+  .logo { height: 104px; padding: 14px 18px; }
   .marcaNombre { font-size: 2.5rem; }
   .placaEquipo { width: 250px; }
 }

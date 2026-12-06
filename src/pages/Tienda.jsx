@@ -91,7 +91,8 @@ export default function Tienda() {
         cantidad={lista.length}
         render={(k, copia) => placa(lista[k], copia)}
         anchoItem={anchoItem}
-        hueco={() => (marca ? 16 : chica() ? 120 : 200)}
+        // En celular el hueco es chico para que las marcas vecinas se asomen en las orillas
+        hueco={() => (marca ? 16 : chica() ? 4 : 200)}
         acercar={Boolean(viaje?.entrar)}
         etiqueta={datosMarca ? `Equipos de ${datosMarca.nombre}` : "Marcas"}
       />

@@ -69,9 +69,13 @@ const ARCO_PARED = 280; // grados que cubre la pared curva (el hueco queda detr�
 const ARCO_MAX_PLACAS = 120; // grados máximos que ocupan las placas
 const GRADOS_PANEL = 10; // la curva se arma con paneles planos de este ancho angular
 const RADIO_MIN = { amplio: 950, estrecho: 760 };
-// Las placas son planas y la pared es curva: se separan un poco de la pared para que
-// las orillas de una placa ancha no queden "dentro" de los paneles vecinos.
-const SEPARACION_CURVA = 50;
+/*
+ Las placas son planas y la pared es curva. Si una placa (con su sombra) queda tan cerca de la
+ pared que sus orillas "entran" en los paneles vecinos, el navegador ya no sabe qué dibujar
+ encima y corta pedazos (pasaba en iPhone en la sala de marcas, que tiene el radio más chico).
+ Por eso la separación se calcula: lo que se mete la curva a esa distancia del centro + margen.
+*/
+const separacionCurva = (R, mitad) => Math.max(40, R - Math.sqrt(Math.max(0, R * R - mitad * mitad)) + 28);
 const GLIDE = 380; // al entrar a una sala la cámara empieza un poco atrás y avanza
 const SUAVIDAD = 0.12;
 
@@ -477,32 +481,42 @@ export default function Sala({ items = [], anchoItem = 280, forma = "recta", let
   let mundo;
   if (g.forma === "curva") {
     const { R, paneles, anchoPanel } = g;
+    const sepPlacas = separacionCurva(R, anchoItem / 2 + 40); // + sombra de la placa
+    const mitadLetrero = letrero?.logo ? 280 : ((letrero?.texto?.length ?? 0) * 0.95 * 96) / 2 + 20;
+    const sepLetrero = separacionCurva(R, mitadLetrero);
     const enArco = (ang, y, radio = R) =>
       cara(0, 0, radio * Math.sin((ang * Math.PI) / 180), y, -radio * Math.cos((ang * Math.PI) / 180), `rotateY(${-ang}deg)`);
     mundo = (
       <>
         <div className={`${styles.cara} ${styles.piso} ${styles.pisoCurvo}`} style={cara(2 * R + 40, 2 * R + 40, 0, ySuelo, 0, "rotateX(90deg)")} aria-hidden="true" />
         <div className={`${styles.cara} ${styles.techo} ${styles.techoCurvo}`} style={cara(2 * R + 40, 2 * R + 40, 0, yTecho, 0, "rotateX(-90deg)")} aria-hidden="true" />
-        {paneles.map((ang) => (
-          <div
-            key={ang}
-            className={`${styles.cara} ${styles.pared} ${styles.panel}`}
-            style={{
-              ...cara(anchoPanel, alto, R * Math.sin((ang * Math.PI) / 180), yMedio, -R * Math.cos((ang * Math.PI) / 180), `rotateY(${-ang}deg)`),
-              // la luz viene del frente de la sala: los paneles de las orillas se ven más oscuros
-              "--sombra": Math.min(0.8, Math.abs(ang) / 160).toFixed(2),
-            }}
-            aria-hidden="true"
-          />
-        ))}
+        {paneles.map((ang) => {
+          // Luz de reflector pintada en la pared detrás de cada placa (no como capa aparte:
+          // una capa más ancha que la placa volvería a cruzarse con los paneles)
+          const cerca = Math.min(...lugares.map((l) => Math.abs(l.ang - ang)), 999);
+          const luz = Math.max(0, 1 - cerca / 16) * 0.26;
+          return (
+            <div
+              key={ang}
+              className={`${styles.cara} ${styles.pared} ${styles.panel}`}
+              style={{
+                ...cara(anchoPanel, alto, R * Math.sin((ang * Math.PI) / 180), yMedio, -R * Math.cos((ang * Math.PI) / 180), `rotateY(${-ang}deg)`),
+                // la luz viene del frente de la sala: los paneles de las orillas se ven más oscuros
+                "--sombra": Math.min(0.8, Math.abs(ang) / 160).toFixed(2),
+                "--luz": luz.toFixed(3),
+              }}
+              aria-hidden="true"
+            />
+          );
+        })}
         {letrero && (
-          <div className={`${styles.cara} ${styles.letrero}`} style={{ ...enArco(0, yLetrero, R - SEPARACION_CURVA), width: "auto", height: "auto" }} aria-hidden="true">
+          <div className={`${styles.cara} ${styles.letrero}`} style={{ ...enArco(0, yLetrero, R - sepLetrero), width: "auto", height: "auto" }} aria-hidden="true">
             {contenidoLetrero}
           </div>
         )}
-        <ul className={styles.placasCurvas} aria-label="Exhibición">
+        <ul className={`${styles.placasCurvas} ${styles.sinHalo}`} aria-label="Exhibición">
           {lugares.map((l, i) =>
-            placa(l, i, { ...enArco(l.ang, l.y, R - SEPARACION_CURVA), width: "auto", height: "auto", left: 0, top: 0, transformOrigin: "0 0" })
+            placa(l, i, { ...enArco(l.ang, l.y, R - sepPlacas), width: "auto", height: "auto", left: 0, top: 0, transformOrigin: "0 0" })
           )}
         </ul>
       </>
